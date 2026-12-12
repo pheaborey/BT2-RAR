@@ -1,0 +1,122 @@
+{
+  "name": "bt2-rar",
+  "productName": "BT2-RAR",
+  "version": "1.0.0",
+  "description": "Modern archive manager for ZIP, RAR and TAR with password support. Khmer and English UI.",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Mr. PHEA BOREY",
+    "phone": "069 563 236"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/archive-service.test.js && node test/cli.test.js && node test/shell-plan.test.js && node test/windows-registry.test.js && node test/preview.test.js",
+    "check": "node scripts/check-syntax.js",
+    "smoke": "electron scripts/smoke-test.js",
+    "preview": "electron scripts/screenshot.js",
+    "icon": "node scripts/make-icon.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "7zip-bin": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.bt2.rar",
+    "productName": "BT2-RAR",
+    "copyright": "Copyright © 2026 Mr. PHEA BOREY",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/7zip-bin/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "zip",
+        "name": "ZIP Archive",
+        "description": "ZIP Archive",
+        "role": "Editor",
+        "mimeType": "application/zip"
+      },
+      {
+        "ext": "rar",
+        "name": "RAR Archive",
+        "description": "RAR Archive",
+        "role": "Editor",
+        "mimeType": "application/vnd.rar"
+      },
+      {
+        "ext": "tar",
+        "name": "TAR Archive",
+        "description": "TAR Archive",
+        "role": "Editor",
+        "mimeType": "application/x-tar"
+      },
+      {
+        "ext": ["gz", "tgz"],
+        "name": "GZip Archive",
+        "description": "GZip Archive",
+        "role": "Editor",
+        "mimeType": "application/gzip"
+      },
+      {
+        "ext": "7z",
+        "name": "7-Zip Archive",
+        "description": "7-Zip Archive",
+        "role": "Editor",
+        "mimeType": "application/x-7z-compressed"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "BT2-RAR",
+      "artifactName": "BT2-RAR-Setup-${version}.${ext}",
+      "include": "build/installer.nsh"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Mr. PHEA BOREY · 069 563 236"
+    }
+  }
+}
